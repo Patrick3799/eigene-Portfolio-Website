@@ -3,6 +3,7 @@ import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Button from "../components/Button.astro";
 import ProjectCard from "../components/ProjectCard.astro";
+import HeroCanvas from "../components/HeroCanvas.astro";
 import { site } from "../data/site";
 
 const projects = (await getCollection("projects", ({ data }) => !data.draft))
@@ -15,11 +16,17 @@ const projects = (await getCollection("projects", ({ data }) => !data.draft))
   description={`${site.name} gestaltet und entwickelt professionelle Websites für Unternehmen, die online überzeugen wollen.`}
 >
   <!-- Hero -->
-  <section class="grid-guides border-b border-border">
-    <div class="mx-auto max-w-content px-6 py-24 sm:px-8 sm:py-32">
+  <section class="relative overflow-hidden border-b border-border">
+    <HeroCanvas />
+    <div class="relative z-10 mx-auto max-w-content px-6 py-24 sm:px-8 sm:py-32">
       <p class="label-meta">{site.role} · {site.location}</p>
-      <h1 class="mt-6 max-w-3xl text-5xl font-semibold leading-[1.05] text-ink sm:text-6xl">
-        Websites, die Vertrauen schaffen — und Kunden gewinnen.
+      <h1 class="mt-6 max-w-3xl leading-[1.05] text-ink">
+        <span class="block font-display text-2xl italic font-normal text-muted sm:text-3xl">
+          Klarheit, der man vertraut.
+        </span>
+        <span class="mt-2 block text-5xl font-semibold sm:text-6xl">
+          Websites, die Vertrauen schaffen — und Kunden gewinnen.
+        </span>
       </h1>
       <p class="mt-6 max-w-xl text-lg text-muted">
         Ich gestalte und entwickle Websites für Unternehmen, die online genauso überzeugend auftreten wollen wie im
@@ -34,27 +41,18 @@ const projects = (await getCollection("projects", ({ data }) => !data.draft))
 
   <!-- Kurzvorstellung -->
   <section class="border-b border-border">
-    <div class="mx-auto grid max-w-content gap-10 px-6 py-20 sm:px-8 md:grid-cols-[1fr_2fr] md:gap-16">
+    <div class="reveal mx-auto grid max-w-content gap-10 px-6 py-20 sm:px-8 md:grid-cols-[1fr_2fr] md:gap-16">
       <p class="label-meta">Wer ich bin</p>
       <div class="max-w-2xl space-y-4">
         <p class="text-lg leading-relaxed text-ink">
-          Ich bin Patrick Weiler, freiberuflicher Website-Designer mit dem Anspruch, moderne Websites zu
-          entwickeln, die nicht nur optisch überzeugen, sondern einen echten Mehrwert für dein Unternehmen
-          schaffen. Denn eine professionelle Website sollte weit mehr sein als eine digitale Visitenkarte – sie
-          sollte Vertrauen aufbauen, dein Unternehmen authentisch präsentieren und Besucher in Kunden verwandeln.
+          Ich bin Patrick Weiler, freiberuflicher Website-Designer. Ich entwickle moderne Websites, die nicht nur
+          gut aussehen, sondern vor allem Ergebnisse erzielen. Mein Ziel ist es, dein Unternehmen professionell zu
+          präsentieren und Besucher in Kunden zu verwandeln.
         </p>
         <p class="text-lg leading-relaxed text-ink">
-          Ich arbeite mit Unternehmen zusammen, die eine Website möchten, die Ergebnisse liefert. Eine Website,
-          die dein Angebot klar und verständlich erklärt, deine Stärken auf den Punkt bringt und potenzielle
-          Kunden gezielt durch den gesamten Entscheidungsprozess führt. Dabei lege ich großen Wert auf ein
-          modernes Design, eine intuitive Benutzerführung und schnelle Ladezeiten, damit deine Besucher genau die
-          Informationen finden, nach denen sie suchen – und unkompliziert Kontakt mit dir aufnehmen können.
-        </p>
-        <p class="text-lg leading-relaxed text-ink">
-          Jedes Unternehmen ist einzigartig. Deshalb entwickle ich keine Lösungen von der Stange, sondern
-          Websites, die individuell auf deine Ziele, deine Zielgruppe und deine Marke abgestimmt sind. Mein Ziel
-          ist es, einen professionellen Online-Auftritt zu schaffen, der nicht nur heute überzeugt, sondern dein
-          Unternehmen auch langfristig erfolgreich präsentiert.
+          Dabei lege ich Wert auf ein klares Design, eine intuitive Benutzerführung und eine verständliche
+          Kommunikation deines Angebots. So finden potenzielle Kunden schnell die Informationen, die sie suchen,
+          und können einfach Kontakt mit dir aufnehmen.
         </p>
         <a href="/ueber-mich" class="inline-block text-sm font-medium text-ink underline hover:text-accent">
           Mehr über mich &rarr;
@@ -65,7 +63,7 @@ const projects = (await getCollection("projects", ({ data }) => !data.draft))
 
   <!-- Ausgewählte Projekte -->
   <section>
-    <div class="mx-auto max-w-content px-6 py-20 sm:px-8">
+    <div class="reveal mx-auto max-w-content px-6 py-20 sm:px-8">
       <div class="flex items-end justify-between">
         <div>
           <p class="label-meta">Ausgewählte Projekte</p>
@@ -88,7 +86,7 @@ const projects = (await getCollection("projects", ({ data }) => !data.draft))
 
   <!-- Abschluss-CTA -->
   <section class="border-t border-border bg-surface">
-    <div class="mx-auto max-w-content px-6 py-20 text-center sm:px-8">
+    <div class="reveal mx-auto max-w-content px-6 py-20 text-center sm:px-8">
       <h2 class="text-3xl font-semibold text-ink">Bereit für eine Website, die überzeugt?</h2>
       <p class="mx-auto mt-3 max-w-md text-muted">
         Schreib mir kurz, worum es geht — ich melde mich innerhalb von zwei Werktagen zurück.

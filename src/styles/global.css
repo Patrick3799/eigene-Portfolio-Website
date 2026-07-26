@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,500;0,600;0,700;1,400&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap");
 
 @tailwind base;
 @tailwind components;
@@ -42,18 +42,32 @@
 }
 
 @layer components {
-  /* Feines Rasterlinien-Motiv als wiederkehrendes Signature-Element (Hero, Sektions-Übergänge) */
-  .grid-guides {
-    background-image: repeating-linear-gradient(
-      90deg,
-      theme("colors.border") 0,
-      theme("colors.border") 1px,
-      transparent 1px,
-      transparent calc(100% / 6)
-    );
-  }
-
   .label-meta {
     @apply font-mono text-xs uppercase tracking-widest text-muted;
   }
+
+  /* Dezente Scroll-Enthüllung für Sektionsinhalte, sitehweit über [data-reveal-init] aktiviert. */
+  .reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Ohne JavaScript (oder bevor das Reveal-Script läuft) muss der Inhalt trotzdem sichtbar sein. */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.no-js .reveal {
+  opacity: 1;
+  transform: none;
 }

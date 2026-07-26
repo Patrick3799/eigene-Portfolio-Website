@@ -1,0 +1,141 @@
+---
+// Leichtgewichtiges Signature-Element für den Hero: ein "Blueprint"-Raster mit langsam
+// pulsierenden Messpunkten. Reines Canvas-2D + Vanilla JS – keine Abhängigkeit, kein Bundle-Zuwachs.
+// Spielt bewusst auf zwei echte Teile von Patricks Werdegang an: das Design-Grid des Webdesigners
+// und die Präzision/Struktur aus seinem kaufmännischen Hintergrund.
+---
+
+<canvas
+  id="hero-canvas"
+  class="pointer-events-none absolute inset-0 h-full w-full"
+  aria-hidden="true"
+></canvas>
+
+<script>
+  const canvas = document.getElementById("hero-canvas") as HTMLCanvasElement | null;
+  if (canvas) {
+    const ctx = canvas.getContext("2d");
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (ctx) {
+      const GRID = 56;
+      const LINE_COLOR = "rgba(220, 219, 211, 0.7)"; // --color-border
+      const MARK_COLOR = "37, 64, 47"; // --color-accent (als r,g,b für variable Opacity)
+
+      let width = 0;
+      let height = 0;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+      let offset = 0;
+      let marks: { x: number; y: number; phase: number; speed: number }[] = [];
+      let rafId = 0;
+      let visible = true;
+
+      function resize() {
+        if (!canvas) return;
+        width = canvas.clientWidth;
+        height = canvas.clientHeight;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx?.setTransform(dpr, 0, 0, dpr, 0, 0);
+        buildMarks();
+      }
+
+      function buildMarks() {
+        marks = [];
+        const cols = Math.ceil(width / GRID) + 1;
+        const rows = Math.ceil(height / GRID) + 1;
+        for (let cx = 0; cx < cols; cx++) {
+          for (let cy = 0; cy < rows; cy++) {
+            // Nur ein Bruchteil der Kreuzungspunkte bekommt einen Messpunkt – bleibt ruhig, nicht überladen.
+            if (Math.random() > 0.9) {
+              marks.push({
+                x: cx * GRID,
+                y: cy * GRID,
+                phase: Math.random() * Math.PI * 2,
+                speed: 0.4 + Math.random() * 0.5,
+              });
+            }
+          }
+        }
+      }
+
+      function drawGrid(scrollOffset: number) {
+        if (!ctx) return;
+        ctx.clearRect(0, 0, width, height);
+        ctx.strokeStyle = LINE_COLOR;
+        ctx.lineWidth = 1;
+
+        const startX = -((scrollOffset % GRID) + GRID) % GRID;
+        for (let x = startX; x < width; x += GRID) {
+          ctx.beginPath();
+          ctx.moveTo(x + 0.5, 0);
+          ctx.lineTo(x + 0.5, height);
+          ctx.stroke();
+        }
+        for (let y = 0; y < height; y += GRID) {
+          ctx.beginPath();
+          ctx.moveTo(0, y + 0.5);
+          ctx.lineTo(width, y + 0.5);
+          ctx.stroke();
+        }
+      }
+
+      function drawMarks(t: number) {
+        if (!ctx) return;
+        const shift = -((offset % GRID) + GRID) % GRID;
+        for (const mark of marks) {
+          const opacity = prefersReducedMotion
+            ? 0.25
+            : (Math.sin(t * mark.speed + mark.phase) + 1) * 0.2;
+          const x = mark.x + shift;
+          if (x < -8 || x > width + 8) continue;
+          ctx.strokeStyle = `rgba(${MARK_COLOR}, ${opacity.toFixed(3)})`;
+          ctx.lineWidth = 1;
+          const size = 5;
+          ctx.beginPath();
+          ctx.moveTo(x - size, mark.y);
+          ctx.lineTo(x + size, mark.y);
+          ctx.moveTo(x, mark.y - size);
+          ctx.lineTo(x, mark.y + size);
+          ctx.stroke();
+        }
+      }
+
+      let start = 0;
+      function frame(timestamp: number) {
+        if (!start) start = timestamp;
+        const t = (timestamp - start) / 1000;
+
+        if (!prefersReducedMotion) {
+          offset = t * 4; // sehr langsame horizontale Drift
+        }
+
+        drawGrid(offset);
+        drawMarks(t);
+
+        if (!prefersReducedMotion && visible) {
+          rafId = requestAnimationFrame(frame);
+        } else {
+          rafId = 0;
+        }
+      }
+
+      resize();
+      window.addEventListener("resize", resize);
+
+      document.addEventListener("visibilitychange", () => {
+        visible = document.visibilityState === "visible";
+        if (visible && !prefersReducedMotion && !rafId) {
+          rafId = requestAnimationFrame(frame);
+        }
+      });
+
+      if (prefersReducedMotion) {
+        drawGrid(0);
+        drawMarks(0);
+      } else {
+        rafId = requestAnimationFrame(frame);
+      }
+    }
+  }
+</script>
