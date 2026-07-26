@@ -1,0 +1,92 @@
+---
+import { site, mainNav } from "../../data/site";
+
+const currentPath = Astro.url.pathname;
+
+const isActive = (href: string) =>
+  href === "/" ? currentPath === "/" : currentPath.startsWith(href);
+---
+
+<header class="border-b border-border bg-paper">
+  <div class="mx-auto flex max-w-content items-center justify-between px-6 py-5 sm:px-8">
+    <a href="/" class="font-display text-lg font-semibold tracking-tight text-ink">
+      {site.name}
+    </a>
+
+    <!-- Desktop-Navigation -->
+    <nav class="hidden items-center gap-8 md:flex" aria-label="Hauptnavigation">
+      {
+        mainNav.map((item) => (
+          <a
+            href={item.href}
+            class:list={[
+              "text-sm font-medium transition-colors hover:text-accent",
+              isActive(item.href) ? "text-ink" : "text-muted",
+            ]}
+            aria-current={isActive(item.href) ? "page" : undefined}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <!-- Mobile Menü Toggle -->
+    <button
+      id="mobile-menu-button"
+      type="button"
+      class="inline-flex h-10 w-10 items-center justify-center border border-border text-ink md:hidden"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      aria-label="Menü öffnen"
+    >
+      <svg id="icon-open" class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+      </svg>
+      <svg id="icon-close" class="hidden h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18 18 6M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile-Navigation -->
+  <nav
+    id="mobile-menu"
+    class="hidden border-t border-border px-6 py-4 md:hidden"
+    aria-label="Mobile Navigation"
+  >
+    <ul class="flex flex-col gap-4">
+      {
+        mainNav.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class:list={[
+                "block text-base font-medium",
+                isActive(item.href) ? "text-ink" : "text-muted",
+              ]}
+              aria-current={isActive(item.href) ? "page" : undefined}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const button = document.getElementById("mobile-menu-button");
+  const menu = document.getElementById("mobile-menu");
+  const iconOpen = document.getElementById("icon-open");
+  const iconClose = document.getElementById("icon-close");
+
+  button?.addEventListener("click", () => {
+    const isOpen = menu?.classList.toggle("hidden") === false;
+    button.setAttribute("aria-expanded", String(isOpen));
+    iconOpen?.classList.toggle("hidden", isOpen);
+    iconClose?.classList.toggle("hidden", !isOpen);
+    button.setAttribute("aria-label", isOpen ? "Menü schließen" : "Menü öffnen");
+  });
+</script>

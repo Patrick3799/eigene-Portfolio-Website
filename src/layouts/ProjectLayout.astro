@@ -1,0 +1,109 @@
+---
+import type { CollectionEntry } from "astro:content";
+import BaseLayout from "./BaseLayout.astro";
+import Button from "../components/Button.astro";
+
+interface Props {
+  project: CollectionEntry<"projects">;
+}
+
+const { project } = Astro.props;
+const { title, client, summary, skills, liveUrl, coverImage, coverImageAlt, gallery } = project.data;
+const { Content } = await project.render();
+---
+
+<BaseLayout title={title} description={summary} ogImage={coverImage}>
+  <article>
+    <header class="border-b border-border">
+      <div class="mx-auto max-w-content px-6 py-16 sm:px-8">
+        <a href="/portfolio" class="label-meta hover:text-accent">&larr; Zurück zum Portfolio</a>
+        <h1 class="mt-6 max-w-3xl text-4xl font-semibold text-ink sm:text-5xl">{title}</h1>
+        <p class="mt-4 max-w-2xl text-lg text-muted">{summary}</p>
+
+        <dl class="mt-10 grid gap-8 border-t border-border pt-8 sm:grid-cols-3">
+          <div>
+            <dt class="label-meta">Kunde</dt>
+            <dd class="mt-2 text-ink">{client}</dd>
+          </div>
+          <div>
+            <dt class="label-meta">Skills &amp; Tools</dt>
+            <dd class="mt-2 flex flex-wrap gap-2">
+              {skills.map((skill) => <span class="border border-border px-2 py-1 text-xs text-muted">{skill}</span>)}
+            </dd>
+          </div>
+          {
+            liveUrl && (
+              <div>
+                <dt class="label-meta">Live-Seite</dt>
+                <dd class="mt-2">
+                  <a href={liveUrl} target="_blank" rel="noopener noreferrer" class="text-ink underline hover:text-accent">
+                    Projekt ansehen &rarr;
+                  </a>
+                </dd>
+              </div>
+            )
+          }
+        </dl>
+      </div>
+    </header>
+
+    <img
+      src={coverImage}
+      alt={coverImageAlt}
+      width="1200"
+      height="750"
+      class="aspect-[16/9] w-full border-b border-border object-cover"
+    />
+
+    <div class="mx-auto max-w-content px-6 py-16 sm:px-8">
+      <div class="prose-content max-w-2xl text-ink">
+        <Content />
+      </div>
+
+      {
+        gallery.length > 0 && (
+          <div class="mt-16 grid gap-6 sm:grid-cols-2">
+            {gallery.map((item) => (
+              <img
+                src={item.src}
+                alt={item.alt}
+                loading="lazy"
+                width="1400"
+                height="900"
+                class="w-full border border-border object-cover"
+              />
+            ))}
+          </div>
+        )
+      }
+    </div>
+
+    <div class="border-t border-border bg-surface">
+      <div class="mx-auto max-w-content px-6 py-16 text-center sm:px-8">
+        <h2 class="text-2xl font-semibold text-ink">Ein ähnliches Projekt geplant?</h2>
+        <p class="mx-auto mt-3 max-w-md text-muted">
+          Lass uns kurz besprechen, was du vorhast — unverbindlich und ohne Umwege.
+        </p>
+        <Button href="/kontakt" class="mt-8">Projekt anfragen</Button>
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  /* Minimaler Stil für Markdown-Inhalt aus den Projekt-Dateien, ohne @tailwindcss/typography als zusätzliche Abhängigkeit einzuführen. */
+  .prose-content :global(p) {
+    margin-bottom: 1.25em;
+    line-height: 1.7;
+  }
+  .prose-content :global(h2) {
+    margin-top: 2em;
+    margin-bottom: 0.75em;
+    font-size: 1.5rem;
+  }
+  .prose-content :global(ul) {
+    margin-bottom: 1.25em;
+    padding-left: 1.25em;
+    list-style: disc;
+  }
+</style>

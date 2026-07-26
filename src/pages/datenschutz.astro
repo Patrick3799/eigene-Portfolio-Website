@@ -1,0 +1,72 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Datenschutzerklärung" description="Informationen zur Verarbeitung personenbezogener Daten gemäß DSGVO.">
+  <section class="border-b border-border">
+    <div class="mx-auto max-w-content px-6 py-16 sm:px-8">
+      <p class="label-meta">Rechtliches</p>
+      <h1 class="mt-3 text-4xl font-semibold text-ink sm:text-5xl">Datenschutzerklärung</h1>
+    </div>
+  </section>
+
+  <section>
+    <div class="mx-auto max-w-content px-6 py-16 sm:px-8">
+      <div class="max-w-2xl space-y-8 text-ink">
+        <!--
+          TODO: Diese Seite ist ein strukturierter Platzhalter, kein fertiger Rechtstext.
+          Passe die Inhalte an die tatsächlich eingesetzten Dienste an (z. B. Formspree/Web3Forms,
+          Hosting-Anbieter, ggf. Analytics/Cookies) und lasse den Text im Zweifel juristisch prüfen.
+        -->
+        <div>
+          <h2 class="text-lg font-semibold">1. Verantwortlicher</h2>
+          <p class="mt-2 text-muted">
+            Patrick Weiler<br />
+            Ursulinenstraße 53<br />
+            66111 Saarbrücken<br />
+            E-Mail: [TODO: E-Mail-Adresse eintragen, siehe src/data/site.ts]
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-lg font-semibold">2. Hosting</h2>
+          <p class="mt-2 text-muted">
+            Diese Website wird bei Hostinger gehostet. Der Anbieter verarbeitet dabei technisch notwendige Daten
+            (z. B. IP-Adresse) in Server-Logfiles. Details entnimmst du der Datenschutzerklärung von Hostinger
+            (<a href="https://www.hostinger.de/datenschutzrichtlinie" target="_blank" rel="noopener noreferrer" class="underline hover:text-accent">hostinger.de/datenschutzrichtlinie</a>).
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-lg font-semibold">3. Kontaktformular</h2>
+          <p class="mt-2 text-muted">
+            Wenn du das Kontaktformular nutzt, werden die von dir angegebenen Daten (Name, E-Mail-Adresse,
+            Nachricht) zur Bearbeitung deiner Anfrage über den Formular-Dienstleister Formspree, Inc. (USA)
+            verarbeitet und an die oben genannte E-Mail-Adresse weitergeleitet. Details zur Verarbeitung durch
+            Formspree: <a href="https://formspree.io/legal/privacy-policy" target="_blank" rel="noopener noreferrer" class="underline hover:text-accent">formspree.io/legal/privacy-policy</a>.
+            Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche Anfrage) bzw. Art. 6 Abs. 1 lit. f
+            DSGVO (berechtigtes Interesse an der Bearbeitung von Anfragen).
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-lg font-semibold">4. Deine Rechte</h2>
+          <p class="mt-2 text-muted">
+            Du hast das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung deiner
+            personenbezogenen Daten sowie ein Widerspruchsrecht gegen die Verarbeitung und ein Recht auf
+            Datenübertragbarkeit. Zudem besteht ein Beschwerderecht bei einer Datenschutz-Aufsichtsbehörde.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-lg font-semibold">5. Cookies &amp; Analyse-Tools</h2>
+          <p class="mt-2 text-muted">
+            Aktuell werden auf dieser Website keine Analyse- oder Tracking-Cookies eingesetzt. Solltest du später
+            ein Analyse-Tool (z. B. Plausible, Fathom, Google Analytics) einbinden, muss dieser Abschnitt
+            entsprechend ergänzt und ggf. ein Cookie-Consent-Banner integriert werden.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,89 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Button from "../components/Button.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import { site } from "../data/site";
+
+const projects = (await getCollection("projects", ({ data }) => !data.draft))
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 3);
+---
+
+<BaseLayout
+  title="Websites, die Vertrauen schaffen"
+  description={`${site.name} gestaltet und entwickelt professionelle Websites für Unternehmen, die online überzeugen wollen.`}
+>
+  <!-- Hero -->
+  <section class="grid-guides border-b border-border">
+    <div class="mx-auto max-w-content px-6 py-24 sm:px-8 sm:py-32">
+      <p class="label-meta">{site.role} · {site.location}</p>
+      <h1 class="mt-6 max-w-3xl text-5xl font-semibold leading-[1.05] text-ink sm:text-6xl">
+        Websites, die Vertrauen schaffen — und Kunden gewinnen.
+      </h1>
+      <p class="mt-6 max-w-xl text-lg text-muted">
+        Ich gestalte und entwickle Websites für Unternehmen, die online genauso überzeugend auftreten wollen wie im
+        persönlichen Gespräch: klar, hochwertig, ohne unnötigen Schnickschnack.
+      </p>
+      <div class="mt-10 flex flex-wrap gap-4">
+        <Button href="/portfolio">Portfolio ansehen</Button>
+        <Button href="/kontakt" variant="secondary">Projekt anfragen</Button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kurzvorstellung -->
+  <section class="border-b border-border">
+    <div class="mx-auto grid max-w-content gap-10 px-6 py-20 sm:px-8 md:grid-cols-[1fr_2fr] md:gap-16">
+      <p class="label-meta">Wer ich bin</p>
+      <div class="max-w-2xl">
+        <p class="text-xl leading-relaxed text-ink">
+          Ich bin {site.name}, {site.role.toLowerCase()}. Ich arbeite mit Unternehmen, die eine Website brauchen,
+          die mehr tut als gut auszusehen — sie soll erklären, überzeugen und den ersten Schritt zur Anfrage so
+          einfach wie möglich machen.
+        </p>
+        <p class="mt-4 text-muted">
+          Von der ersten Konzeption über das visuelle Design bis zur technischen Umsetzung: Du bekommst eine
+          fertige, schnelle und wartbare Website — ohne Agentur-Umwege.
+        </p>
+        <a href="/ueber-mich" class="mt-6 inline-block text-sm font-medium text-ink underline hover:text-accent">
+          Mehr über mich &rarr;
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ausgewählte Projekte -->
+  <section>
+    <div class="mx-auto max-w-content px-6 py-20 sm:px-8">
+      <div class="flex items-end justify-between">
+        <div>
+          <p class="label-meta">Ausgewählte Projekte</p>
+          <h2 class="mt-3 text-3xl font-semibold text-ink">Referenzen</h2>
+        </div>
+        <a href="/portfolio" class="hidden text-sm font-medium text-ink underline hover:text-accent sm:block">
+          Alle Projekte &rarr;
+        </a>
+      </div>
+
+      <div class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        {projects.map((project, index) => <ProjectCard project={project} index={index} />)}
+      </div>
+
+      <a href="/portfolio" class="mt-10 block text-sm font-medium text-ink underline hover:text-accent sm:hidden">
+        Alle Projekte &rarr;
+      </a>
+    </div>
+  </section>
+
+  <!-- Abschluss-CTA -->
+  <section class="border-t border-border bg-surface">
+    <div class="mx-auto max-w-content px-6 py-20 text-center sm:px-8">
+      <h2 class="text-3xl font-semibold text-ink">Bereit für eine Website, die überzeugt?</h2>
+      <p class="mx-auto mt-3 max-w-md text-muted">
+        Schreib mir kurz, worum es geht — ich melde mich innerhalb von zwei Werktagen zurück.
+      </p>
+      <Button href="/kontakt" class="mt-8">Jetzt Kontakt aufnehmen</Button>
+    </div>
+  </section>
+</BaseLayout>

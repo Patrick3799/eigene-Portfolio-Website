@@ -1,0 +1,33 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+
+const projects = (await getCollection("projects", ({ data }) => !data.draft)).sort(
+  (a, b) => a.data.order - b.data.order
+);
+---
+
+<BaseLayout
+  title="Portfolio"
+  description="Referenzprojekte im Überblick: Webdesign- und Entwicklungsprojekte für Unternehmen aus unterschiedlichen Branchen."
+>
+  <section class="border-b border-border">
+    <div class="mx-auto max-w-content px-6 py-16 sm:px-8">
+      <p class="label-meta">Portfolio</p>
+      <h1 class="mt-3 text-4xl font-semibold text-ink sm:text-5xl">Ausgewählte Referenzen</h1>
+      <p class="mt-4 max-w-2xl text-lg text-muted">
+        Ein Überblick über Projekte, die zeigen, wie ich an Webdesign herangehe — von der ersten Idee bis zur
+        fertigen, live geschalteten Website.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="mx-auto max-w-content px-6 py-16 sm:px-8">
+      <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        {projects.map((project, index) => <ProjectCard project={project} index={index} />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900">
+  <rect width="1400" height="900" fill="#FAFAF8"/>
+  <rect x="60" y="60" width="1280" height="780" fill="#F1F0EB" stroke="#DCDBD3" stroke-width="1"/>
+  <text x="100" y="150" font-family="IBM Plex Mono, monospace" font-size="16" letter-spacing="3" fill="#5B5B54">FELDWERK ANALYTICS — DASHBOARD-PREVIEW</text>
+  <rect x="100" y="220" width="380" height="560" fill="#FAFAF8" stroke="#14140F" stroke-width="1"/>
+  <rect x="500" y="220" width="800" height="260" fill="#FAFAF8" stroke="#14140F" stroke-width="1"/>
+  <rect x="500" y="500" width="380" height="280" fill="#FAFAF8" stroke="#14140F" stroke-width="1"/>
+  <rect x="900" y="500" width="400" height="280" fill="#FAFAF8" stroke="#14140F" stroke-width="1"/>
+  <text x="100" y="820" font-family="IBM Plex Mono, monospace" font-size="14" letter-spacing="2" fill="#25402F">PLATZHALTERBILD — ERSETZEN</text>
+</svg>

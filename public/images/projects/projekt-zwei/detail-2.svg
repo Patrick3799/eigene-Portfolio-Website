@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900">
+  <rect width="1400" height="900" fill="#FAFAF8"/>
+  <rect x="60" y="60" width="1280" height="780" fill="#F1F0EB" stroke="#DCDBD3" stroke-width="1"/>
+  <text x="100" y="150" font-family="IBM Plex Mono, monospace" font-size="16" letter-spacing="3" fill="#5B5B54">KIESEL &amp; KORN — CHECKOUT-FLOW</text>
+  <rect x="450" y="220" width="500" height="560" fill="#FAFAF8" stroke="#14140F" stroke-width="1"/>
+  <rect x="480" y="260" width="440" height="36" fill="#DCDBD3"/>
+  <rect x="480" y="316" width="440" height="36" fill="#DCDBD3"/>
+  <rect x="480" y="372" width="440" height="36" fill="#DCDBD3"/>
+  <rect x="480" y="440" width="440" height="56" fill="#25402F"/>
+  <text x="100" y="820" font-family="IBM Plex Mono, monospace" font-size="14" letter-spacing="2" fill="#25402F">PLATZHALTERBILD — ERSETZEN</text>
+</svg>
