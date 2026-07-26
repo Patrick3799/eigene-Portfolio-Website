@@ -36,17 +36,27 @@ const projects = (await getCollection("projects", ({ data }) => !data.draft))
   <section class="border-b border-border">
     <div class="mx-auto grid max-w-content gap-10 px-6 py-20 sm:px-8 md:grid-cols-[1fr_2fr] md:gap-16">
       <p class="label-meta">Wer ich bin</p>
-      <div class="max-w-2xl">
-        <p class="text-xl leading-relaxed text-ink">
-          Ich bin {site.name}, {site.role.toLowerCase()}. Ich arbeite mit Unternehmen, die eine Website brauchen,
-          die mehr tut als gut auszusehen — sie soll erklären, überzeugen und den ersten Schritt zur Anfrage so
-          einfach wie möglich machen.
+      <div class="max-w-2xl space-y-4">
+        <p class="text-lg leading-relaxed text-ink">
+          Ich bin Patrick Weiler, freiberuflicher Website-Designer mit dem Anspruch, moderne Websites zu
+          entwickeln, die nicht nur optisch überzeugen, sondern einen echten Mehrwert für dein Unternehmen
+          schaffen. Denn eine professionelle Website sollte weit mehr sein als eine digitale Visitenkarte – sie
+          sollte Vertrauen aufbauen, dein Unternehmen authentisch präsentieren und Besucher in Kunden verwandeln.
         </p>
-        <p class="mt-4 text-muted">
-          Von der ersten Konzeption über das visuelle Design bis zur technischen Umsetzung: Du bekommst eine
-          fertige, schnelle und wartbare Website — ohne Agentur-Umwege.
+        <p class="text-lg leading-relaxed text-ink">
+          Ich arbeite mit Unternehmen zusammen, die eine Website möchten, die Ergebnisse liefert. Eine Website,
+          die dein Angebot klar und verständlich erklärt, deine Stärken auf den Punkt bringt und potenzielle
+          Kunden gezielt durch den gesamten Entscheidungsprozess führt. Dabei lege ich großen Wert auf ein
+          modernes Design, eine intuitive Benutzerführung und schnelle Ladezeiten, damit deine Besucher genau die
+          Informationen finden, nach denen sie suchen – und unkompliziert Kontakt mit dir aufnehmen können.
         </p>
-        <a href="/ueber-mich" class="mt-6 inline-block text-sm font-medium text-ink underline hover:text-accent">
+        <p class="text-lg leading-relaxed text-ink">
+          Jedes Unternehmen ist einzigartig. Deshalb entwickle ich keine Lösungen von der Stange, sondern
+          Websites, die individuell auf deine Ziele, deine Zielgruppe und deine Marke abgestimmt sind. Mein Ziel
+          ist es, einen professionellen Online-Auftritt zu schaffen, der nicht nur heute überzeugt, sondern dein
+          Unternehmen auch langfristig erfolgreich präsentiert.
+        </p>
+        <a href="/ueber-mich" class="inline-block text-sm font-medium text-ink underline hover:text-accent">
           Mehr über mich &rarr;
         </a>
       </div>
