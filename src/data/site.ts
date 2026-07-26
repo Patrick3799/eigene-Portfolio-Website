@@ -3,7 +3,7 @@
 
 export const site = {
   name: "Patrick Weiler",
-  role: "Freelance Website-Designer",
+  role: "Website-Designer",
   tagline: "Websites, die Vertrauen schaffen und Kunden gewinnen.",
   // TODO: Sobald eine Domain + professionelle E-Mail-Adresse eingerichtet sind, hier eintragen.
   // Ohne funktionierende E-Mail-Adresse darf die Seite nicht live gehen (Impressumspflicht, §5 TMG).
