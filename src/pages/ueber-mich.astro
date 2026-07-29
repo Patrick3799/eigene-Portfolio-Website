@@ -1,23 +1,21 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Button from "../components/Button.astro";
-import HeroCanvas from "../components/HeroCanvas.astro";
 import { site } from "../data/site";
 ---
 
 <BaseLayout
   title="Über mich"
-  description={`Kurzvorstellung, Werdegang und Skills von ${site.name}, ${site.role.toLowerCase()}.`}
+  description={`Warum ${site.name} als ${site.role.toLowerCase()} arbeitet — und wofür er dabei steht.`}
 >
-  <section class="relative overflow-hidden border-b border-border">
-    <HeroCanvas />
-    <div class="relative z-10 mx-auto max-w-content px-6 py-16 sm:px-8">
+  <section class="border-b border-border">
+    <div class="mx-auto max-w-content px-6 py-16 sm:px-8">
       <p class="label-meta">Über mich</p>
       <h1 class="mt-3 text-4xl font-semibold text-ink sm:text-5xl">{site.name}</h1>
       <p class="mt-4 max-w-2xl text-lg text-muted">
-        Mein Antrieb: aus bestehenden, oft veralteten Websites etwas Klares, Vertrauenswürdiges und Neues zu
-        machen. Aktuell baue ich mein Portfolio auf — mit kostenlosen Projekten für kleine Betriebe in der
-        Region, die eine echte Auffrischung ihrer Website gebrauchen können.
+        Mein Antrieb ist einfach: Unternehmen sollen online genauso professionell wirken, wie sie tatsächlich
+        arbeiten. Viele gute Betriebe werden von einer veralteten Website ausgebremst, die ihrer eigentlichen
+        Qualität nicht gerecht wird — genau das möchte ich ändern.
       </p>
     </div>
   </section>
@@ -26,11 +24,11 @@ import { site } from "../data/site";
     <div class="reveal mx-auto grid max-w-content gap-10 px-6 py-16 sm:px-8 md:grid-cols-[1fr_2fr] md:gap-16">
       <p class="label-meta">Werdegang</p>
       <p class="max-w-2xl text-ink">
-        Mein Weg zum Webdesign war kein klassischer: Nach einem Bachelor in Sportökonomie hat mich das
-        Gestalterische gepackt — der Reiz, aus etwas Altem etwas Klares und Neues zu machen. Seit kurzem baue ich
-        mir das gezielt auf: Ich gestalte aktuell kostenlos Websites für kleine Betriebe in der Region
-        Saarbrücken/Saarland, die eine Auffrischung gebrauchen könnten — jedes Projekt bringt mich näher an das,
-        was ich langfristig machen will.
+        Mein Weg zum Webdesign war kein klassischer: Nach einem Bachelor in Sportökonomie hat mich vor allem
+        eines gereizt — aus etwas Bestehendem etwas Klares und Neues zu machen. Diesen Anspruch verfolge ich seitdem
+        konsequent. Aktuell entstehen meine Projekte in enger Zusammenarbeit mit kleinen Betrieben aus der Region
+        Saarbrücken/Saarland, die eine Auffrischung ihres Auftritts gebrauchen können. Jedes einzelne davon
+        behandle ich mit derselben Sorgfalt, mit der ich später für zahlende Kunden arbeiten werde.
       </p>
     </div>
   </section>
@@ -55,8 +53,8 @@ import { site } from "../data/site";
   <section class="bg-surface">
     <div class="reveal mx-auto max-w-content px-6 py-16 text-center sm:px-8">
       <h2 class="text-2xl font-semibold text-ink">Lust auf ein Gespräch?</h2>
-      <p class="mx-auto mt-3 max-w-md text-muted">Erzähl mir kurz von deinem Projekt — unverbindlich.</p>
-      <Button href="/kontakt" class="mt-8">Kontakt aufnehmen</Button>
+      <p class="mx-auto mt-3 max-w-md text-muted">Erzähl mir kurz von deinem Projekt — ganz unverbindlich.</p>
+      <Button href="/kontakt" class="mt-8">Schreib mir</Button>
     </div>
   </section>
 </BaseLayout>

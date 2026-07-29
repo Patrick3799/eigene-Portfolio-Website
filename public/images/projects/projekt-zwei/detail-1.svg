@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900">
-  <rect width="1400" height="900" fill="#0B0D12"/>
-  <rect x="60" y="60" width="1280" height="780" fill="#171B24" stroke="#242938" stroke-width="1"/>
-  <text x="100" y="150" font-family="IBM Plex Mono, monospace" font-size="16" letter-spacing="3" fill="#9BA6B8">KIESEL &amp; KORN — PRODUKTSEITE</text>
-  <rect x="100" y="200" width="1200" height="60" fill="#0B0D12" stroke="#F5F7FA" stroke-width="1"/>
-  <rect x="100" y="290" width="560" height="400" fill="#0B0D12" stroke="#F5F7FA" stroke-width="1"/>
-  <rect x="700" y="290" width="180" height="400" fill="#0B0D12" stroke="#F5F7FA" stroke-width="1"/>
-  <rect x="900" y="290" width="180" height="400" fill="#0B0D12" stroke="#F5F7FA" stroke-width="1"/>
-  <rect x="1100" y="290" width="200" height="400" fill="#0B0D12" stroke="#F5F7FA" stroke-width="1"/>
-  <text x="100" y="820" font-family="IBM Plex Mono, monospace" font-size="14" letter-spacing="2" fill="#38BDF8">PLATZHALTERBILD — ERSETZEN</text>
+  <rect width="1400" height="900" fill="#FAF7F2"/>
+  <rect x="60" y="60" width="1280" height="780" fill="#F3EEE6" stroke="#E8E0D3" stroke-width="1"/>
+  <text x="100" y="150" font-family="IBM Plex Mono, monospace" font-size="16" letter-spacing="3" fill="#6B6459">KIESEL &amp; KORN — PRODUKTSEITE</text>
+  <rect x="100" y="200" width="1200" height="60" fill="#FAF7F2" stroke="#33302B" stroke-width="1"/>
+  <rect x="100" y="290" width="560" height="400" fill="#FAF7F2" stroke="#33302B" stroke-width="1"/>
+  <rect x="700" y="290" width="180" height="400" fill="#FAF7F2" stroke="#33302B" stroke-width="1"/>
+  <rect x="900" y="290" width="180" height="400" fill="#FAF7F2" stroke="#33302B" stroke-width="1"/>
+  <rect x="1100" y="290" width="200" height="400" fill="#FAF7F2" stroke="#33302B" stroke-width="1"/>
+  <text x="100" y="820" font-family="IBM Plex Mono, monospace" font-size="14" letter-spacing="2" fill="#A85A2E">PLATZHALTERBILD — ERSETZEN</text>
 </svg>

@@ -1,7 +1,6 @@
 ---
 import Header from "../components/layout/Header.astro";
 import Footer from "../components/layout/Footer.astro";
-import AmbientBackground from "../components/AmbientBackground.astro";
 import FloatingContactButton from "../components/FloatingContactButton.astro";
 import { site } from "../data/site";
 import "../styles/global.css";
@@ -45,7 +44,6 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
     <meta name="generator" content={Astro.generator} />
   </head>
   <body class="flex min-h-screen flex-col">
-    <AmbientBackground />
     <Header />
     <main class="flex-1">
       <slot />
@@ -54,8 +52,6 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
     <FloatingContactButton />
 
     <script>
-      import { initTilt } from "../scripts/tilt";
-
       const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const revealEls = document.querySelectorAll(".reveal");
 
@@ -75,8 +71,6 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
         );
         revealEls.forEach((el) => observer.observe(el));
       }
-
-      initTilt();
     </script>
   </body>
 </html>

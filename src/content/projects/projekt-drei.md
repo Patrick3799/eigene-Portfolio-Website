@@ -1,7 +1,7 @@
 ---
 title: "Feldwerk Analytics"
 client: "Feldwerk Analytics UG"
-summary: "SaaS-Landingpage für ein B2B-Analytics-Tool mit Fokus auf klare Erklärung eines erklärungsbedürftigen Produkts."
+summary: "Eine SaaS-Landingpage, die ein erklärungsbedürftiges Analytics-Tool in wenigen Sekunden verständlich macht."
 order: 3
 skills: ["Webdesign", "UX-Konzeption", "Astro", "Tailwind CSS"]
 coverImage: "/images/projects/projekt-drei/cover.svg"
@@ -19,12 +19,14 @@ draft: false
 
 Ein junges Analytics-Tool brauchte eine Landingpage, die komplexe Funktionen in wenigen Sekunden verständlich macht — Zielgruppe waren technische Entscheider ohne Geduld für Marketing-Floskeln.
 
+## Herausforderung
+
+Erklärungsbedürftige Produkte stehen vor einem Dilemma: Zu viele Details überfordern, zu wenige lassen Zweifel am Nutzen. Die Landingpage musste genau die Balance treffen, die technische Entscheider überzeugt, ohne sie mit Fachbegriffen zu ermüden.
+
 ## Lösung
 
-- Klare Nutzenkommunikation statt Feature-Aufzählung
-- Struktur nach dem Prinzip "ein Gedanke pro Sektion"
-- Dashboard-Vorschau als visueller Vertrauensanker
+Statt einer klassischen Feature-Liste folgt die Seite dem Prinzip "ein Gedanke pro Sektion": Jeder Abschnitt beantwortet genau eine Frage, bevor die nächste gestellt wird. Eine Dashboard-Vorschau dient dabei als visueller Vertrauensanker, der zeigt, was das Produkt tatsächlich leistet.
 
 ## Ergebnis
 
-Platzhalter-Text: Hier trägst du später ein, wie sich die Anmeldezahlen oder Demo-Anfragen entwickelt haben.
+So entstand eine Landingpage, die ein komplexes Produkt verständlich macht, ohne es zu vereinfachen — mit klarer Kommunikation statt Feature-Aufzählung.

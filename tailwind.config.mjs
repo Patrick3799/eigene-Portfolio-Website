@@ -4,27 +4,26 @@ export default {
   theme: {
     extend: {
       colors: {
-        ink: "#F5F7FA",
-        paper: "#0B0D12",
-        surface: "#171B24",
-        border: "#242938",
-        muted: "#9BA6B8",
+        ink: "#33302B",
+        paper: "#FAF7F2",
+        surface: "#F3EEE6",
+        border: "#E8E0D3",
+        muted: "#6B6459",
         accent: {
-          DEFAULT: "#38BDF8",
-          light: "#7DD3FC",
-          dark: "#0C4A6E",
+          DEFAULT: "#A85A2E",
+          light: "#D9A272",
+          dark: "#7A4020",
         },
       },
       fontFamily: {
-        display: ["Space Grotesk", "sans-serif"],
+        display: ["Fraunces", "serif"],
         body: ["Inter", "sans-serif"],
-        mono: ["IBM Plex Mono", "monospace"],
       },
       maxWidth: {
         content: "1200px",
       },
       boxShadow: {
-        glow: "0 0 40px -10px theme(colors.accent.light)",
+        soft: "0 10px 30px -10px rgba(51, 48, 43, 0.15)",
       },
     },
   },

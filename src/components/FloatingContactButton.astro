@@ -10,11 +10,11 @@ const isContactPage = currentPath.startsWith("/kontakt");
   !isContactPage && (
     <a
       href="/kontakt"
-      class="fixed right-6 z-40 inline-flex items-center gap-2 rounded-full border border-accent/40 bg-surface/80 px-5 py-3 text-sm font-medium text-ink shadow-glow backdrop-blur transition-transform hover:scale-105"
+      class="fixed right-6 z-40 inline-flex items-center gap-2 rounded-full bg-accent-dark px-5 py-3 text-sm font-medium text-paper shadow-soft transition-colors hover:bg-accent"
       style="bottom: max(1.5rem, env(safe-area-inset-bottom));"
       aria-label="Kontakt aufnehmen"
     >
-      <svg class="h-4 w-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+      <svg class="h-4 w-4 text-paper" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
         <path
           stroke-linecap="round"
           stroke-linejoin="round"

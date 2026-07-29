@@ -1,7 +1,6 @@
 ---
-// Wiederverwendbarer "Glas"-Rahmen für Bilder/Karten, die ursprünglich für einen hellen
-// Hintergrund gestaltet wurden (z.B. die Projekt-Cover-SVGs). Reine Präsentationshülle,
-// keine eigene Logik.
+// Wiederverwendbarer, schlichter Karten-Rahmen für Bilder (z.B. die Projekt-Cover-Grafiken).
+// Reine Präsentationshülle, keine eigene Logik.
 interface Props {
   class?: string;
 }
@@ -9,6 +8,6 @@ interface Props {
 const { class: className = "" } = Astro.props;
 ---
 
-<div class:list={["rounded-lg border border-border bg-surface/60 backdrop-blur", className]}>
+<div class:list={["rounded-lg border border-border bg-surface", className]}>
   <slot />
 </div>

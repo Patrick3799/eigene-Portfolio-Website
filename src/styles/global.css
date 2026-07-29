@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;1,400&family=Inter:wght@400;500;600&display=swap");
 
 @tailwind base;
 @tailwind components;
@@ -43,7 +43,7 @@
 
 @layer components {
   .label-meta {
-    @apply font-mono text-xs uppercase tracking-widest text-muted;
+    @apply font-body font-medium text-xs uppercase tracking-widest text-muted;
   }
 
   /* Dezente Scroll-Enthüllung für Sektionsinhalte, sitehweit über [data-reveal-init] aktiviert. */

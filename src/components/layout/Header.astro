@@ -7,7 +7,7 @@ const isActive = (href: string) =>
   href === "/" ? currentPath === "/" : currentPath.startsWith(href);
 ---
 
-<header class="sticky top-0 z-50 border-b border-border bg-paper/70 backdrop-blur-md supports-[backdrop-filter]:bg-paper/60">
+<header class="sticky top-0 z-50 border-b border-border bg-paper">
   <div class="mx-auto flex max-w-content items-center justify-between px-6 py-5 sm:px-8">
     <a href="/" class="font-display text-lg font-semibold tracking-tight text-ink">
       {site.name}
@@ -33,10 +33,7 @@ const isActive = (href: string) =>
       }
       <a
         href="/kontakt"
-        class:list={[
-          "rounded-full border border-accent/40 bg-accent-dark/60 px-4 py-1.5 text-sm font-medium text-ink transition-shadow hover:shadow-glow",
-          isActive("/kontakt") && "shadow-glow",
-        ]}
+        class="rounded-full bg-accent-dark px-4 py-1.5 text-sm font-medium text-paper transition-colors hover:bg-accent"
         aria-current={isActive("/kontakt") ? "page" : undefined}
       >
         Kontakt

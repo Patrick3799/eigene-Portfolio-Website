@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750">
-  <rect width="1200" height="750" fill="#171B24"/>
-  <g stroke="#242938" stroke-width="1">
+  <rect width="1200" height="750" fill="#F3EEE6"/>
+  <g stroke="#E8E0D3" stroke-width="1">
     <line x1="200" y1="0" x2="200" y2="750"/>
     <line x1="400" y1="0" x2="400" y2="750"/>
     <line x1="600" y1="0" x2="600" y2="750"/>
     <line x1="800" y1="0" x2="800" y2="750"/>
     <line x1="1000" y1="0" x2="1000" y2="750"/>
   </g>
-  <rect x="60" y="60" width="1080" height="630" fill="none" stroke="#F5F7FA" stroke-width="2"/>
-  <text x="90" y="140" font-family="IBM Plex Mono, monospace" font-size="16" letter-spacing="3" fill="#9BA6B8">PROJEKT 02 / E-COMMERCE</text>
-  <text x="90" y="420" font-family="Archivo, sans-serif" font-size="72" font-weight="700" fill="#F5F7FA">Kiesel &amp;</text>
-  <text x="90" y="470" font-family="Archivo, sans-serif" font-size="72" font-weight="700" fill="#F5F7FA">Korn</text>
-  <text x="90" y="660" font-family="IBM Plex Mono, monospace" font-size="14" letter-spacing="2" fill="#38BDF8">PLATZHALTERBILD — ERSETZEN</text>
+  <rect x="60" y="60" width="1080" height="630" fill="none" stroke="#33302B" stroke-width="2"/>
+  <text x="90" y="140" font-family="IBM Plex Mono, monospace" font-size="16" letter-spacing="3" fill="#6B6459">PROJEKT 02 / E-COMMERCE</text>
+  <text x="90" y="420" font-family="Archivo, sans-serif" font-size="72" font-weight="700" fill="#33302B">Kiesel &amp;</text>
+  <text x="90" y="470" font-family="Archivo, sans-serif" font-size="72" font-weight="700" fill="#33302B">Korn</text>
+  <text x="90" y="660" font-family="IBM Plex Mono, monospace" font-size="14" letter-spacing="2" fill="#A85A2E">PLATZHALTERBILD — ERSETZEN</text>
 </svg>

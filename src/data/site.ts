@@ -4,7 +4,7 @@
 export const site = {
   name: "Patrick Weiler",
   role: "Website-Designer",
-  tagline: "Websites, die Vertrauen schaffen und Kunden gewinnen.",
+  tagline: "Ein Online-Auftritt, dem man vertraut.",
   // TODO: Sobald eine Domain + professionelle E-Mail-Adresse eingerichtet sind, hier eintragen.
   // Ohne funktionierende E-Mail-Adresse darf die Seite nicht live gehen (Impressumspflicht, §5 TMG).
   email: "TODO-E-MAIL-EINTRAGEN@platzhalter.de",

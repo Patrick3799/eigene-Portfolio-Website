@@ -3,7 +3,6 @@ import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Button from "../components/Button.astro";
 import ProjectCard from "../components/ProjectCard.astro";
-import HeroScene from "../components/three/HeroScene.astro";
 import { site } from "../data/site";
 
 const projects = (await getCollection("projects", ({ data }) => !data.draft))
@@ -12,29 +11,29 @@ const projects = (await getCollection("projects", ({ data }) => !data.draft))
 ---
 
 <BaseLayout
-  title="Websites, die Vertrauen schaffen"
-  description={`${site.name} gestaltet und entwickelt professionelle Websites für Unternehmen, die online überzeugen wollen.`}
+  title="Ein Online-Auftritt, dem man vertraut"
+  description={`${site.name} gestaltet Online-Auftritte für Unternehmen, die ihre Qualität auch im Internet glaubwürdig zeigen wollen.`}
 >
   <!-- Hero -->
-  <section class="relative overflow-hidden border-b border-border">
-    <HeroScene />
-    <div class="relative z-10 mx-auto max-w-content px-6 py-24 sm:px-8 sm:py-32">
+  <section class="border-b border-border">
+    <div class="mx-auto max-w-content px-6 py-24 sm:px-8 sm:py-32">
       <p class="label-meta">{site.role} · {site.location}</p>
       <h1 class="mt-6 max-w-3xl leading-[1.05] text-ink">
         <span class="block font-display text-2xl italic font-normal text-muted sm:text-3xl">
-          Klarheit, der man vertraut.
+          Vertrauen beginnt mit Klarheit.
         </span>
         <span class="mt-2 block text-5xl font-semibold sm:text-6xl">
-          Websites, die Vertrauen schaffen — und Kunden gewinnen.
+          Ein Auftritt, dem man auf den ersten Blick vertraut.
         </span>
       </h1>
       <p class="mt-6 max-w-xl text-lg text-muted">
-        Ich gestalte und entwickle Websites für Unternehmen, die online genauso überzeugend auftreten wollen wie im
-        persönlichen Gespräch: klar, hochwertig, ohne unnötigen Schnickschnack.
+        Viele Unternehmen leisten hervorragende Arbeit — ihre Website zeigt davon oft zu wenig. Genau hier setze
+        ich an: mit einem Auftritt, der genauso überzeugt wie du im persönlichen Gespräch — klar, verständlich
+        und vertrauenswürdig.
       </p>
       <div class="mt-10 flex flex-wrap gap-4">
         <Button href="/portfolio">Portfolio ansehen</Button>
-        <Button href="/kontakt" variant="secondary">Projekt anfragen</Button>
+        <Button href="/kontakt" variant="secondary">Projekt besprechen</Button>
       </div>
     </div>
   </section>
@@ -45,14 +44,13 @@ const projects = (await getCollection("projects", ({ data }) => !data.draft))
       <p class="label-meta">Wer ich bin</p>
       <div class="max-w-2xl space-y-4">
         <p class="text-lg leading-relaxed text-ink">
-          Ich bin Patrick Weiler, Website-Designer. Ich entwickle moderne Websites, die nicht nur
-          gut aussehen, sondern vor allem Ergebnisse erzielen. Mein Ziel ist es, dein Unternehmen professionell zu
-          präsentieren und Besucher in Kunden zu verwandeln.
+          Mein Name ist Patrick Weiler. Ich gestalte Online-Auftritte für Unternehmen, die im direkten
+          Kontakt längst überzeugen — und das online genauso spürbar machen wollen. Im Mittelpunkt steht dabei
+          immer dasselbe Ziel: ein Auftritt, dem Besucher auf den ersten Blick vertrauen.
         </p>
         <p class="text-lg leading-relaxed text-ink">
-          Dabei lege ich Wert auf ein klares Design, eine intuitive Benutzerführung und eine verständliche
-          Kommunikation deines Angebots. So finden potenzielle Kunden schnell die Informationen, die sie suchen,
-          und können einfach Kontakt mit dir aufnehmen.
+          Klares Design, eine verständliche Struktur und eine Sprache, die jeder versteht — so finden
+          Interessenten schnell, wonach sie suchen, und der Weg zur Kontaktaufnahme bleibt kurz.
         </p>
         <a href="/ueber-mich" class="inline-block text-sm font-medium text-ink underline hover:text-accent">
           Mehr über mich &rarr;
@@ -87,11 +85,12 @@ const projects = (await getCollection("projects", ({ data }) => !data.draft))
   <!-- Abschluss-CTA -->
   <section class="border-t border-border bg-surface">
     <div class="reveal mx-auto max-w-content px-6 py-20 text-center sm:px-8">
-      <h2 class="text-3xl font-semibold text-ink">Bereit für eine Website, die überzeugt?</h2>
+      <h2 class="text-3xl font-semibold text-ink">Du weißt, was dein Unternehmen leistet.</h2>
       <p class="mx-auto mt-3 max-w-md text-muted">
-        Schreib mir kurz, worum es geht — ich melde mich innerhalb von zwei Werktagen zurück.
+        Zeig es online genauso überzeugend. Schreib mir kurz, worum es geht — unverbindlich. Ich melde mich
+        innerhalb von zwei Werktagen mit den nächsten Schritten.
       </p>
-      <Button href="/kontakt" class="mt-8">Jetzt Kontakt aufnehmen</Button>
+      <Button href="/kontakt" class="mt-8">Projekt besprechen</Button>
     </div>
   </section>
 </BaseLayout>
