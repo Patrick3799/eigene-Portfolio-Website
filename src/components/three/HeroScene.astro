@@ -1,0 +1,268 @@
+---
+// Zentrales WebGL-Element des Hero-Bereichs: ein organisch pulsierender, verformter
+// Wireframe-Kern mit umgebender Ringstruktur und einem Partikel-Sternennetz (verbundene
+// Punkte). Nur auf der Startseite eingebunden — three.js landet dadurch nur im Bundle von
+// index.astro, keine anderen Seiten bezahlen dafür.
+---
+
+<div class="hero-scene pointer-events-none absolute inset-0 h-full w-full overflow-hidden">
+  <div class="hero-scene__fallback absolute inset-0 bg-gradient-to-br from-accent-dark/30 via-paper to-paper"></div>
+  <canvas
+    id="hero-scene-canvas"
+    class="hero-scene__canvas absolute inset-0 h-full w-full"
+    aria-hidden="true"
+  ></canvas>
+</div>
+
+<script>
+  import {
+    Scene,
+    PerspectiveCamera,
+    WebGLRenderer,
+    IcosahedronGeometry,
+    TorusGeometry,
+    MeshBasicMaterial,
+    Mesh,
+    Group,
+    BufferGeometry,
+    Float32BufferAttribute,
+    PointsMaterial,
+    Points,
+    LineBasicMaterial,
+    LineSegments,
+    AdditiveBlending,
+  } from "three";
+
+  const canvas = document.getElementById("hero-scene-canvas") as HTMLCanvasElement | null;
+  const root = canvas?.closest(".hero-scene") as HTMLElement | null;
+
+  if (canvas && root) {
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const isSmallViewport = window.matchMedia("(max-width: 768px)").matches;
+
+    try {
+      const scene = new Scene();
+      const camera = new PerspectiveCamera(45, 1, 0.1, 100);
+      camera.position.z = isSmallViewport ? 7.5 : 6.4;
+
+      const renderer = new WebGLRenderer({
+        canvas,
+        alpha: true,
+        antialias: !isSmallViewport,
+      });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+      // --- Organisch verformter Kern -------------------------------------------------
+      const CORE_RADIUS = 1.6;
+      const coreDetail = isSmallViewport ? 0 : 1;
+      const coreGeometry = new IcosahedronGeometry(CORE_RADIUS, coreDetail);
+      const coreBasePositions = Float32Array.from(coreGeometry.attributes.position.array);
+      const coreMaterial = new MeshBasicMaterial({
+        color: 0x38bdf8,
+        wireframe: true,
+        transparent: true,
+        opacity: 0.9,
+        blending: AdditiveBlending,
+      });
+      const core = new Mesh(coreGeometry, coreMaterial);
+
+      const group = new Group();
+      group.add(core);
+
+      // --- Äußerer Käfig + geneigter Ring (nur auf größeren Screens, Performance) ----
+      let shell: Mesh | null = null;
+      let ring: Mesh | null = null;
+
+      if (!isSmallViewport) {
+        const shellGeometry = new IcosahedronGeometry(2.5, 0);
+        const shellMaterial = new MeshBasicMaterial({
+          color: 0x7dd3fc,
+          wireframe: true,
+          transparent: true,
+          opacity: 0.16,
+          blending: AdditiveBlending,
+        });
+        shell = new Mesh(shellGeometry, shellMaterial);
+        group.add(shell);
+
+        const ringGeometry = new TorusGeometry(3.1, 0.012, 8, 96);
+        const ringMaterial = new MeshBasicMaterial({
+          color: 0x7dd3fc,
+          transparent: true,
+          opacity: 0.4,
+          blending: AdditiveBlending,
+        });
+        ring = new Mesh(ringGeometry, ringMaterial);
+        ring.rotation.x = Math.PI / 2.6;
+        ring.rotation.y = Math.PI / 8;
+        group.add(ring);
+      }
+
+      // --- Partikel-Sternennetz: Punkte + Verbindungslinien zu nahen Nachbarn -------
+      const particleCount = isSmallViewport ? 80 : 200;
+      const positions = new Float32Array(particleCount * 3);
+      for (let i = 0; i < particleCount; i++) {
+        positions[i * 3] = (Math.random() - 0.5) * 12;
+        positions[i * 3 + 1] = (Math.random() - 0.5) * 12;
+        positions[i * 3 + 2] = (Math.random() - 0.5) * 12;
+      }
+
+      const maxConnectionsPerPoint = 2;
+      const maxDistance = 1.8;
+      const connectionCounts = new Array(particleCount).fill(0);
+      const linePositions: number[] = [];
+      for (let i = 0; i < particleCount; i++) {
+        if (connectionCounts[i] >= maxConnectionsPerPoint) continue;
+        for (let j = i + 1; j < particleCount; j++) {
+          if (connectionCounts[j] >= maxConnectionsPerPoint) continue;
+          const dx = positions[i * 3] - positions[j * 3];
+          const dy = positions[i * 3 + 1] - positions[j * 3 + 1];
+          const dz = positions[i * 3 + 2] - positions[j * 3 + 2];
+          const distSq = dx * dx + dy * dy + dz * dz;
+          if (distSq < maxDistance * maxDistance) {
+            linePositions.push(
+              positions[i * 3], positions[i * 3 + 1], positions[i * 3 + 2],
+              positions[j * 3], positions[j * 3 + 1], positions[j * 3 + 2]
+            );
+            connectionCounts[i]++;
+            connectionCounts[j]++;
+            if (connectionCounts[i] >= maxConnectionsPerPoint) break;
+          }
+        }
+      }
+
+      const particleGeometry = new BufferGeometry();
+      particleGeometry.setAttribute("position", new Float32BufferAttribute(positions, 3));
+      const particleMaterial = new PointsMaterial({
+        color: 0x38bdf8,
+        size: 0.035,
+        transparent: true,
+        opacity: 0.85,
+        blending: AdditiveBlending,
+      });
+      const particles = new Points(particleGeometry, particleMaterial);
+
+      const lineGeometry = new BufferGeometry();
+      lineGeometry.setAttribute("position", new Float32BufferAttribute(Float32Array.from(linePositions), 3));
+      const lineMaterial = new LineBasicMaterial({
+        color: 0x38bdf8,
+        transparent: true,
+        opacity: 0.2,
+        blending: AdditiveBlending,
+      });
+      const constellation = new LineSegments(lineGeometry, lineMaterial);
+
+      const particleGroup = new Group();
+      particleGroup.add(particles);
+      particleGroup.add(constellation);
+
+      scene.add(group);
+      scene.add(particleGroup);
+
+      let width = 0;
+      let height = 0;
+
+      function resize() {
+        if (!root || !canvas) return;
+        width = root.clientWidth;
+        height = root.clientHeight;
+        camera.aspect = width / (height || 1);
+        camera.updateProjectionMatrix();
+        renderer.setSize(width, height, false);
+      }
+
+      let targetX = 0;
+      let targetY = 0;
+
+      function onPointerMove(event: PointerEvent) {
+        if (!root) return;
+        const rect = root.getBoundingClientRect();
+        targetX = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
+        targetY = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
+      }
+
+      // Zeitlich kohärente Pseudo-Rauschfunktion: nutzt die feste Ursprungsrichtung
+      // jedes Vertex als "Identität", sodass die Verformung organisch fließt statt zu flackern.
+      function noise3(x: number, y: number, z: number, t: number) {
+        return Math.sin(x * 2.2 + t * 0.6) * Math.cos(y * 2.0 + t * 0.5) * Math.sin(z * 2.4 + t * 0.7);
+      }
+
+      function distortCore(t: number) {
+        const attr = coreGeometry.attributes.position;
+        const arr = attr.array as Float32Array;
+        for (let i = 0; i < arr.length; i += 3) {
+          const bx = coreBasePositions[i];
+          const by = coreBasePositions[i + 1];
+          const bz = coreBasePositions[i + 2];
+          const nx = bx / CORE_RADIUS;
+          const ny = by / CORE_RADIUS;
+          const nz = bz / CORE_RADIUS;
+          const d = noise3(nx, ny, nz, t);
+          const scale = 1 + d * 0.16;
+          arr[i] = bx * scale;
+          arr[i + 1] = by * scale;
+          arr[i + 2] = bz * scale;
+        }
+        attr.needsUpdate = true;
+      }
+
+      let rafId = 0;
+      let visible = true;
+      let start = 0;
+
+      function frame(timestamp: number) {
+        if (!start) start = timestamp;
+        const t = (timestamp - start) / 1000;
+
+        distortCore(t);
+        core.scale.setScalar(1 + Math.sin(t * 0.6) * 0.03);
+
+        group.rotation.y = t * 0.15 + targetX * 0.25;
+        group.rotation.x = t * 0.08 + targetY * 0.2;
+
+        if (shell) {
+          shell.rotation.y = -t * 0.05;
+          shell.rotation.x = t * 0.03;
+        }
+        if (ring) {
+          ring.rotation.z = t * 0.12;
+        }
+
+        particleGroup.rotation.y = -t * 0.02;
+
+        renderer.render(scene, camera);
+
+        if (visible) {
+          rafId = requestAnimationFrame(frame);
+        } else {
+          rafId = 0;
+        }
+      }
+
+      resize();
+      window.addEventListener("resize", resize);
+
+      if (!prefersReducedMotion) {
+        window.addEventListener("pointermove", onPointerMove, { passive: true });
+      }
+
+      document.addEventListener("visibilitychange", () => {
+        visible = document.visibilityState === "visible";
+        if (visible && !prefersReducedMotion && !rafId) {
+          rafId = requestAnimationFrame(frame);
+        }
+      });
+
+      if (prefersReducedMotion) {
+        // Genau ein statisches Frame (inkl. einmaliger Verformung bei t=0), keine laufende rAF-Schleife.
+        distortCore(0);
+        renderer.render(scene, camera);
+      } else {
+        rafId = requestAnimationFrame(frame);
+      }
+    } catch {
+      // Kein WebGL verfügbar: Canvas verstecken, der Gradient-Fallback darunter bleibt sichtbar.
+      canvas.style.display = "none";
+    }
+  }
+</script>

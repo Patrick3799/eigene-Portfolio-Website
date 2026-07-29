@@ -3,7 +3,7 @@ import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Button from "../components/Button.astro";
 import ProjectCard from "../components/ProjectCard.astro";
-import HeroCanvas from "../components/HeroCanvas.astro";
+import HeroScene from "../components/three/HeroScene.astro";
 import { site } from "../data/site";
 
 const projects = (await getCollection("projects", ({ data }) => !data.draft))
@@ -17,7 +17,7 @@ const projects = (await getCollection("projects", ({ data }) => !data.draft))
 >
   <!-- Hero -->
   <section class="relative overflow-hidden border-b border-border">
-    <HeroCanvas />
+    <HeroScene />
     <div class="relative z-10 mx-auto max-w-content px-6 py-24 sm:px-8 sm:py-32">
       <p class="label-meta">{site.role} · {site.location}</p>
       <h1 class="mt-6 max-w-3xl leading-[1.05] text-ink">

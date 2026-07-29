@@ -13,6 +13,7 @@ node_modules/
 .vscode/*
 !.vscode/extensions.json
 .idea/
+.claude/
 
 # os
 .DS_Store

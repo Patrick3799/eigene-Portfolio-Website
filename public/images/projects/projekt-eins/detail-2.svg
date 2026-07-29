@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900">
-  <rect width="1400" height="900" fill="#FAFAF8"/>
-  <rect x="60" y="60" width="1280" height="780" fill="#F1F0EB" stroke="#DCDBD3" stroke-width="1"/>
-  <text x="100" y="150" font-family="IBM Plex Mono, monospace" font-size="16" letter-spacing="3" fill="#5B5B54">NORDLICHT STUDIO — MOBILE ANSICHT</text>
-  <rect x="560" y="220" width="280" height="560" fill="#FAFAF8" stroke="#14140F" stroke-width="1"/>
-  <rect x="590" y="260" width="220" height="40" fill="#DCDBD3"/>
-  <rect x="590" y="320" width="220" height="140" fill="#DCDBD3"/>
-  <rect x="590" y="480" width="220" height="24" fill="#DCDBD3"/>
-  <rect x="590" y="520" width="220" height="24" fill="#DCDBD3"/>
-  <text x="100" y="820" font-family="IBM Plex Mono, monospace" font-size="14" letter-spacing="2" fill="#25402F">PLATZHALTERBILD — ERSETZEN</text>
+  <rect width="1400" height="900" fill="#0B0D12"/>
+  <rect x="60" y="60" width="1280" height="780" fill="#171B24" stroke="#242938" stroke-width="1"/>
+  <text x="100" y="150" font-family="IBM Plex Mono, monospace" font-size="16" letter-spacing="3" fill="#9BA6B8">NORDLICHT STUDIO — MOBILE ANSICHT</text>
+  <rect x="560" y="220" width="280" height="560" fill="#0B0D12" stroke="#F5F7FA" stroke-width="1"/>
+  <rect x="590" y="260" width="220" height="40" fill="#242938"/>
+  <rect x="590" y="320" width="220" height="140" fill="#242938"/>
+  <rect x="590" y="480" width="220" height="24" fill="#242938"/>
+  <rect x="590" y="520" width="220" height="24" fill="#242938"/>
+  <text x="100" y="820" font-family="IBM Plex Mono, monospace" font-size="14" letter-spacing="2" fill="#38BDF8">PLATZHALTERBILD — ERSETZEN</text>
 </svg>

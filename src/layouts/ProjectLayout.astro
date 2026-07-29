@@ -2,6 +2,7 @@
 import type { CollectionEntry } from "astro:content";
 import BaseLayout from "./BaseLayout.astro";
 import Button from "../components/Button.astro";
+import GlassPanel from "../components/GlassPanel.astro";
 
 interface Props {
   project: CollectionEntry<"projects">;
@@ -47,13 +48,17 @@ const { Content } = await project.render();
       </div>
     </header>
 
-    <img
-      src={coverImage}
-      alt={coverImageAlt}
-      width="1200"
-      height="750"
-      class="aspect-[16/9] w-full border-b border-border object-cover"
-    />
+    <div class="mx-auto max-w-content px-6 pb-4 sm:px-8">
+      <GlassPanel class="overflow-hidden">
+        <img
+          src={coverImage}
+          alt={coverImageAlt}
+          width="1200"
+          height="750"
+          class="aspect-[16/9] w-full object-cover"
+        />
+      </GlassPanel>
+    </div>
 
     <div class="mx-auto max-w-content px-6 py-16 sm:px-8">
       <div class="prose-content max-w-2xl text-ink">
@@ -64,14 +69,16 @@ const { Content } = await project.render();
         gallery.length > 0 && (
           <div class="mt-16 grid gap-6 sm:grid-cols-2">
             {gallery.map((item) => (
-              <img
-                src={item.src}
-                alt={item.alt}
-                loading="lazy"
-                width="1400"
-                height="900"
-                class="w-full border border-border object-cover"
-              />
+              <GlassPanel class="overflow-hidden">
+                <img
+                  src={item.src}
+                  alt={item.alt}
+                  loading="lazy"
+                  width="1400"
+                  height="900"
+                  class="w-full object-cover"
+                />
+              </GlassPanel>
             ))}
           </div>
         )

@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from "astro:content";
+import GlassPanel from "./GlassPanel.astro";
 
 interface Props {
   project: CollectionEntry<"projects">;
@@ -15,9 +16,10 @@ const number = String(index + 1).padStart(2, "0");
 
 <a
   href={`/portfolio/${project.slug}`}
-  class="group block border border-border bg-paper transition-colors hover:border-ink"
+  data-tilt
+  class="group block rounded-lg border border-border bg-paper transition-colors hover:border-accent/50"
 >
-  <div class="relative overflow-hidden border-b border-border">
+  <GlassPanel class="overflow-hidden rounded-b-none border-x-0 border-t-0">
     <img
       src={coverImage}
       alt={coverImageAlt}
@@ -26,7 +28,7 @@ const number = String(index + 1).padStart(2, "0");
       height="750"
       class="aspect-[4/2.5] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
     />
-  </div>
+  </GlassPanel>
   <div class="p-6">
     <div class="flex items-center justify-between">
       <span class="label-meta">Projekt {number}</span>
