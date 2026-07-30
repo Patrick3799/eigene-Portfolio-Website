@@ -59,6 +59,38 @@ const projects = (await getCollection("projects", ({ data }) => !data.draft))
     </div>
   </section>
 
+  <!-- Ablauf -->
+  <section class="border-b border-border">
+    <div class="reveal mx-auto max-w-content px-6 py-20 sm:px-8">
+      <p class="label-meta">Ablauf</p>
+      <h2 class="mt-3 text-3xl font-semibold text-ink">So läuft eine Zusammenarbeit ab</h2>
+
+      <div class="mt-10 grid gap-10 sm:grid-cols-3">
+        <div>
+          <span class="label-meta text-muted">01</span>
+          <h3 class="mt-3 text-lg font-semibold text-ink">Erstgespräch</h3>
+          <p class="mt-2 text-sm text-muted">
+            Wir sprechen kurz über dein Vorhaben — ganz unverbindlich.
+          </p>
+        </div>
+        <div>
+          <span class="label-meta text-muted">02</span>
+          <h3 class="mt-3 text-lg font-semibold text-ink">Konzept</h3>
+          <p class="mt-2 text-sm text-muted">
+            Du bekommst einen konkreten Vorschlag für Struktur und Design, abgestimmt auf dein Unternehmen.
+          </p>
+        </div>
+        <div>
+          <span class="label-meta text-muted">03</span>
+          <h3 class="mt-3 text-lg font-semibold text-ink">Umsetzung</h3>
+          <p class="mt-2 text-sm text-muted">
+            Die Website entsteht Schritt für Schritt, mit Raum für dein Feedback, bis sie wirklich passt.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Ausgewählte Projekte -->
   <section>
     <div class="reveal mx-auto max-w-content px-6 py-20 sm:px-8">
